@@ -2,7 +2,7 @@
  * Runtime configuration for the site. Override any value at build time with
  * a VITE_ prefixed variable, e.g. VITE_CONTACT_PHONE=9876543210 npm run build
  */
-const rawPhone = import.meta.env.VITE_CONTACT_PHONE ?? "8876642269";
+const rawPhone = import.meta.env.VITE_CONTACT_PHONE ?? "8867742269";
 const rawTelegram = import.meta.env.VITE_TELEGRAM_PHONE ?? "7019536523";
 
 function normalise(number) {
