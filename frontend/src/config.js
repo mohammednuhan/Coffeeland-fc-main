@@ -17,7 +17,7 @@ export const config = {
   academyEmail: import.meta.env.VITE_ACADEMY_EMAIL ?? "academy@coffeelandfc.com",
   socials: {
     facebook: import.meta.env.VITE_SOCIAL_FACEBOOK ?? "",
-    instagram: import.meta.env.VITE_SOCIAL_INSTAGRAM ?? "",
+    instagram: import.meta.env.VITE_SOCIAL_INSTAGRAM ?? "https://www.instagram.com/coffeeland_fc?lqvp=NW80YmFoMXFxc3l5",
     twitter: import.meta.env.VITE_SOCIAL_TWITTER ?? "",
     youtube: import.meta.env.VITE_SOCIAL_YOUTUBE ?? "",
   },

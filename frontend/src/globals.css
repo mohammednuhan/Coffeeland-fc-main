@@ -1353,6 +1353,8 @@ footer {
   transition: all 0.4s var(--ease-bounce);
 }
 
+.footer-social-icon svg { width: 20px; height: 20px; }
+
 .footer-social-icon:hover {
   background: var(--accent);
   color: var(--bg);
