@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import AnnouncementBar from "./components/AnnouncementBar";
 import ChatWidget from "./components/ChatWidget";
 import ErrorBoundary from "./components/ErrorBoundary";
+import BackgroundSlideshow from "./components/BackgroundSlideshow";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Academy from "./pages/Academy";
@@ -26,11 +27,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <div className="logo-background" aria-hidden="true">
-        <img src="/coffee-land-logo.jpeg" alt="" className="logo-bg logo-bg-center" />
-        <img src="/coffee-land-logo.jpeg" alt="" className="logo-bg logo-bg-corner logo-bg-corner-tl" />
-        <img src="/coffee-land-logo.jpeg" alt="" className="logo-bg logo-bg-corner logo-bg-corner-br" />
-      </div>
+      <BackgroundSlideshow />
       <div id="bg-particles"></div>
       <Navbar />
       <AnnouncementBar />

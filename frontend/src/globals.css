@@ -54,7 +54,6 @@
 }
 
 html, body {
-  background: var(--bg);
   color: var(--text);
   font-family: 'Inter', sans-serif;
   line-height: 1.7;
@@ -63,6 +62,16 @@ html, body {
   min-height: 100dvh;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+/* Paint the base colour on <html> only. If <body> also paints a background,
+   it renders ABOVE negative z-index layers and hides the slideshow/watermarks. */
+html {
+  background: var(--bg);
+}
+
+body {
+  background: transparent;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -89,21 +98,7 @@ body::before {
   100% { opacity: 1; transform: scale(1.03); }
 }
 
-/* Logo watermark repeated across the background */
-body::after {
-  content: "";
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  z-index: -2;
-  background-image: url('/coffee-land-logo.jpeg');
-  background-size: 250px auto;
-  background-repeat: repeat;
-  opacity: 0.12;
-  pointer-events: none;
-}
-
-/* Golden particles floating above the logo watermark */
+/* Golden particles floating above the photo slideshow */
 #bg-particles {
   content: "";
   position: fixed;
@@ -128,61 +123,65 @@ body::after {
   100% { transform: translateY(-100vh); }
 }
 
-/* ========== PROMINENT LOGO BACKGROUND ========== */
-.logo-background {
+/* ========== BACKGROUND PHOTO SLIDESHOW ========== */
+.bg-slideshow {
   position: fixed;
   inset: 0;
-  z-index: -2;
-  pointer-events: none;
+  z-index: -3;
   overflow: hidden;
+  pointer-events: none;
+  background: transparent;
 }
 
-.logo-bg {
+.bg-slide {
   position: absolute;
-  object-fit: contain;
-  border-radius: 50%;
-  filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.15));
-  opacity: 0.16;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(1.5px) brightness(0.66) saturate(0.9);
+  transition: opacity 2s var(--ease-out);
+  will-change: opacity, transform;
 }
 
-.logo-bg-center {
-  width: 500px;
-  height: 500px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  animation: logoCenterFloat 8s ease-in-out infinite;
+.bg-slide.active {
+  opacity: 0.85;
+  animation: bgKenBurns 9s ease-out forwards;
 }
 
-.logo-bg-corner-tl {
-  width: 220px;
-  height: 220px;
-  top: -40px;
-  left: -40px;
-  opacity: 0.1;
-  animation: logoFloat 6s ease-in-out infinite;
+.bg-slide:nth-child(even).active {
+  animation-name: bgKenBurnsAlt;
 }
 
-.logo-bg-corner-br {
-  width: 280px;
-  height: 280px;
-  bottom: -60px;
-  right: -60px;
-  opacity: 0.1;
-  animation: logoFloat 7s ease-in-out infinite reverse;
+@keyframes bgKenBurns {
+  0% { transform: scale(1.06) translate3d(0, 0, 0); }
+  100% { transform: scale(1.14) translate3d(-1.2%, -1.2%, 0); }
 }
 
-@keyframes logoCenterFloat {
-  0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-  50% { transform: translate(-50%, -52%) scale(1.05) rotate(3deg); }
+@keyframes bgKenBurnsAlt {
+  0% { transform: scale(1.12) translate3d(1%, 1%, 0); }
+  100% { transform: scale(1.05) translate3d(0, 0, 0); }
 }
 
-@keyframes logoFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-18px) rotate(5deg); }
-}@media (max-width: 768px) {
-  .logo-bg-center { width: 300px; height: 300px; }
-  .logo-bg-corner-tl, .logo-bg-corner-br { width: 160px; height: 160px; }}
+.bg-slideshow-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 18, 12, 0.82) 0%, rgba(10, 18, 12, 0.6) 42%, rgba(10, 18, 12, 0.84) 100%),
+    radial-gradient(ellipse 75% 65% at 50% 45%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-slide {
+    transition: none;
+  }
+
+  .bg-slide.active {
+    animation: none;
+  }
+}
 
 /* ========== TYPOGRAPHY ========== */
 h1, h2, h3, h4 {
@@ -218,12 +217,18 @@ header {
   position: fixed;
   top: 0;
   width: 100%;
-  background: rgba(10, 18, 12, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(9, 24, 13, 0.82) 0%, rgba(9, 24, 13, 0.6) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   z-index: 1000;
-  border-bottom: 1px solid var(--glass-gold-border);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
   transition: all 0.4s var(--ease-out);
+}
+
+header.scrolled {
+  background: rgba(9, 24, 13, 0.94);
+  border-bottom-color: rgba(212, 175, 55, 0.32);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 nav {
@@ -3879,8 +3884,6 @@ body::after {
     padding-top: 50px;
     padding-bottom: 50px;
   }
-
-  .logo-bg-center { width: 260px; height: 260px; }
 }
 
 @media (max-width: 480px) {
@@ -3915,8 +3918,6 @@ body::after {
   }
 
   .testimonial-slider { padding: 1.75rem 1.25rem 1.25rem; }
-
-  .logo-bg-center { width: 220px; height: 220px; }
 
   .sponsor-placeholder { max-width: 100%; }
 }
