@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 
 const BACKGROUND_IMAGES = [
-  "/team-photo.jpeg",
-  "/dasara-champions.jpeg",
-  "/ksfa-stadium.jpeg",
-  "/tournament-winners.jpeg",
-  "/c-division-prize.jpeg",
+  { src: "/team-photo.jpeg", position: "center 28%" },
+  { src: "/dasara-champions.jpeg", position: "center 35%" },
+  { src: "/ksfa-stadium.jpeg", position: "center 45%" },
+  { src: "/tournament-winners.jpeg", position: "center 30%" },
+  { src: "/c-division-prize.jpeg", position: "center 35%" },
 ];
 
-const SLIDE_DURATION = 7000;
+const SLIDE_DURATION = 6500;
 
 export default function BackgroundSlideshow() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -35,14 +35,17 @@ export default function BackgroundSlideshow() {
 
   return (
     <div className="bg-slideshow" aria-hidden="true">
-      {BACKGROUND_IMAGES.map((src, index) => (
+      {BACKGROUND_IMAGES.map((image, index) => (
         <img
-          key={src}
-          src={src}
+          key={image.src}
+          src={image.src}
           alt=""
           className={`bg-slide ${index === activeIndex ? "active" : ""}`}
+          style={{ objectPosition: image.position }}
           loading={index === 0 ? "eager" : "lazy"}
           decoding="async"
+          fetchPriority={index === 0 ? "high" : "low"}
+          draggable="false"
         />
       ))}
       <div className="bg-slideshow-overlay" />
